@@ -1,0 +1,70 @@
+# CLAUDE.md — DRIFT//SIGNAL (Godot port)
+
+Instructions for AI coding assistants working in this repo. Read this file first, every session.
+
+## What this project is
+DRIFT//SIGNAL is a small night-time arcade drift game. Tagline: "Every turn leaves a signal."
+This repo is the **Godot 4 port** of the original Unreal Engine 5 project. The goal is a light **portfolio game that also runs in the browser** (Web export) as well as on Windows.
+
+Core mechanic — **Signal Lock**: hidden radio transmissions sit around the city. Near one, the radio plays static and the HUD shows a target drift band (SHALLOW / MID / DEEP). Holding a clean drift inside that band raises **Clarity**; at 100% the signal locks → a voice fragment plays, the spot stays marked, and a music layer is added. There is no points score. When the four regular signals are locked, the LAST TRANSMISSION opens; locking it starts the ending.
+
+- Engine: **Godot 4.7.2 stable** (`C:\Users\oztur\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe`; the `_console.exe` next to it is for command-line runs).
+- Language: **GDScript only** (no C#, no GDExtension) — C# does not export to Web.
+- Renderer: **Compatibility** (`gl_compatibility`) on desktop and mobile. Default FPS cap 60, VSync on.
+- Input: keyboard first (gamepad is a later nice-to-have).
+- Old Unreal project: `D:\DriftSignal`. **Read only. Never change any file there.** Port notes with the old logic and numbers: `Documentation/PORT_NOTES.md`.
+
+## Scope (do not expand without the owner's OK)
+In:
+- One RWD car with arcade drift (drift assist on by default).
+- One compact district (port/industrial loop + hillside road).
+- Signal Lock with **5 signals** (4 regular + LAST TRANSMISSION), Clarity, adaptive music stems, radio static, voice fragments.
+- HUD (radio panel, dial, minimap), menus (title, pause, frequencies, credits, ending).
+- Exports: **Web (HTML5)** and **Windows**.
+
+Out (for now): garage, customization/modding, multiple cars, multiplayer, points/combo scoring, replay, highway, characters.
+
+## Rules (owner's rules — follow every session)
+1. **Small steps.** Do one small step, then stop: tell the owner exactly how to test it, and wait for their OK before the next step. Never start the next step on your own.
+2. **Do not invent Godot API.** If unsure whether a class, method, property or project setting exists in Godot 4.7, check it against the installed version (e.g. run a small headless script, or `--doctool` output) or say plainly that you are not sure.
+3. **Never say something "works" unless it was run or tested.** Say what was checked (e.g. "parses headless with no errors") and what was not (e.g. "driving feel not tested").
+4. **No magic numbers in code.** Tuning numbers live in Resource files (`.tres`, under `resources/`) backed by a `class_name` Resource script with `@export` fields. Code reads them; code may hold only fallback defaults that match the `.tres`.
+5. **Commit messages carry no Claude signature.** No `Co-Authored-By`, no "Generated with Claude", no line crediting Claude as author or co-author.
+6. **After every script change, run Godot headless** and check for parse or script errors before reporting (commands below).
+
+## Headless checks
+```
+$G = "C:\Users\oztur\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64_console.exe"
+& $G --headless --path D:\DriftSignalGodot --import                                  # imports resources, rescans, reports script parse errors
+& $G --headless --path D:\DriftSignalGodot --check-only --script res://scripts/x.gd   # parse one script only
+& $G --headless --path D:\DriftSignalGodot --quit-after 120                          # runs the main scene ~120 frames (once a main scene exists)
+```
+(All three flags were confirmed in `--help` of 4.7.2 on 2026-12-05.)
+- Look for `SCRIPT ERROR`, `Parse Error`, `ERROR:` lines in the output. Report them honestly.
+- A clean headless run means "parses and loads", not "plays correctly". Gameplay and feel still need the owner's test in the editor.
+
+## Folder layout
+- `scenes/` — `.tscn` scenes (car, test track, district, menus).
+- `scripts/` — GDScript (`snake_case.gd`, `class_name` in PascalCase with `DS` prefix, e.g. `DSDriftDetector`).
+- `resources/` — `.tres` tuning/data (vehicle tuning, signal data, music settings, HUD style).
+- `audio/` — music stems, voice lines (prefer `.ogg` for Web size).
+- `ui/` — HUD and menu scenes/themes.
+- `fonts/` — font files (license-clean only; list them in the credits).
+- `Documentation/` — PORT_NOTES, TUNING_NOTES, ART_DIRECTION, AUDIO_PLAN (copied from the Unreal project; some text there still names Unreal assets).
+
+## Architecture guidelines
+- Small focused nodes/scripts over one big car script: e.g. car controller, drift detector, drift assist, signal zone, signal manager (autoload), music director, HUD.
+- Pure logic (Clarity step, signal rules) in small static functions so it can be tested headless without a scene.
+- Physics: start with an arcade model (`CharacterBody3D` or `RigidBody3D` with custom forces) rather than `VehicleBody3D` unless a test shows otherwise — decide in the drift step and write down why.
+- Web limits: keep draw calls, lights and shadows low; no heavy post-processing; Compatibility renderer features only. Audio on Web starts only after a user input.
+
+## Color rule (from the original project)
+- Signals in the world are whitish blue. Locked signals: electric blue ground ring.
+- Menus: dark purple and electric blue, orange only as a UI accent (logo "//", selection arrow, ENTER hints).
+- City light mostly electric blue with some soft pink/violet neon. HUD SPIN warning is soft pink.
+- See `Documentation/ART_DIRECTION.md`.
+
+## Source control
+- Git, branch `main`, remote `https://github.com/yamurbby/DriftSignal.git`. No LFS for now.
+- Never commit `.godot/` or export builds.
+- Licensing: every external asset (audio, fonts, models) gets a line in a credits/asset list with source and license. No ripped game assets; no real car brand logos.
