@@ -13,6 +13,12 @@
 [ext_resource type="Script" path="res://scripts/side_view/ds_speed_streaks.gd" id="12_streaks"]
 [ext_resource type="FontFile" path="res://fonts/silkscreen/Silkscreen-Regular.ttf" id="11_font"]
 
+[ext_resource type="Script" path="res://scripts/side_view/ds_signal_manager.gd" id="13_mgr"]
+[ext_resource type="Resource" path="res://resources/side_view/signals.tres" id="14_sigs"]
+[ext_resource type="Script" path="res://scripts/side_view/ds_signal_marker_layer.gd" id="15_markers"]
+[ext_resource type="Script" path="res://scripts/side_view/ds_radio_panel.gd" id="16_radio"]
+[ext_resource type="Script" path="res://scripts/side_view/ds_signal_caption.gd" id="17_caption"]
+
 [sub_resource type="CanvasItemMaterial" id="Mat_add"]
 blend_mode = 1
 
@@ -59,6 +65,11 @@ script = ExtResource("6_road")
 camera = NodePath("../Camera")
 tuning = ExtResource("2_tune")
 
+[node name="SignalMarkers" type="Node2D" parent="." node_paths=PackedStringArray("manager")]
+material = SubResource("Mat_add")
+script = ExtResource("15_markers")
+manager = NodePath("../Signals")
+
 [node name="Streaks" type="Node2D" parent="." node_paths=PackedStringArray("car", "camera")]
 script = ExtResource("12_streaks")
 car = NodePath("../Car")
@@ -72,6 +83,12 @@ tuning = ExtResource("2_tune")
 [node name="Lights" type="Node2D" parent="Car"]
 material = SubResource("Mat_add")
 script = ExtResource("10_lights")
+
+[node name="Signals" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("13_mgr")
+signal_set = ExtResource("14_sigs")
+car = NodePath("../Car")
+tuning = ExtResource("2_tune")
 
 [node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("8_cam")
@@ -93,3 +110,45 @@ theme_override_fonts/font = ExtResource("11_font")
 theme_override_font_sizes/font_size = 8
 script = ExtResource("9_label")
 car = NodePath("../../../Car")
+
+[node name="RadioPanel" type="PanelContainer" parent="Hud"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -3.0
+offset_top = 3.0
+offset_right = -3.0
+grow_horizontal = 0
+custom_minimum_size = Vector2(128, 0)
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Radio" type="Label" parent="Hud/RadioPanel" node_paths=PackedStringArray("manager")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.91, 1, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 8
+script = ExtResource("16_radio")
+manager = NodePath("../../../Signals")
+
+[node name="Caption" type="PanelContainer" parent="Hud" node_paths=PackedStringArray("manager", "label")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 48.0
+offset_right = 150.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("17_caption")
+manager = NodePath("../../Signals")
+label = NodePath("Text")
+
+[node name="Text" type="Label" parent="Hud/Caption"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.81, 0.91, 1, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 8
+horizontal_alignment = 1
+autowrap_mode = 3

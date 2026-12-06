@@ -1,7 +1,7 @@
 class_name DSSpeedBandBotSettings
 extends Resource
 ## Numbers for the side-view speed band bot (tests/speed_band_bot.gd).
-## Values live in resources/side_view/speed_band_bot_settings.tres. Separate from the game tuning on purpose.
+## Also used by tests/signal_lock_bot.gd. Values live in resources/side_view/speed_band_bot_settings.tres. Separate from the game tuning on purpose.
 
 @export_group("Attempts")
 @export var seed: int                     ## attempt n uses seed + n, so runs repeat exactly
@@ -24,3 +24,6 @@ extends Resource
 
 @export_group("Brake check")
 @export var brake_test_from_kmh: float    ## full brake from this speed, distance is printed
+
+@export_group("Signal lock bot")
+@export var signal_time_limit_seconds: float ## all signals must lock within this, from a standstill

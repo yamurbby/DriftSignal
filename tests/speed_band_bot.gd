@@ -9,37 +9,13 @@ const SCENE := "res://scenes/side_view/side_street.tscn"
 const SETTINGS := "res://resources/side_view/speed_band_bot_settings.tres"
 
 
-class HumanKey:
-	## One key with human timing: a wanted change lands after a random reaction delay,
-	## and a key keeps each state at least min_press seconds.
-	var down := false
-	var pending := false
-	var pending_at := 0.0
-	var last_change := -1000.0
-	var presses := 0
-
-	func update(want: bool, now: float, rng: RandomNumberGenerator, s: DSSpeedBandBotSettings) -> void:
-		if want == down:
-			pending = false
-			return
-		if not pending:
-			pending = true
-			pending_at = now + rng.randf_range(s.reaction_min_ms, s.reaction_max_ms) / 1000.0
-		if now >= pending_at and now - last_change >= s.min_press_ms / 1000.0:
-			down = want
-			pending = false
-			last_change = now
-			if down:
-				presses += 1
-
-
 var s: DSSpeedBandBotSettings
 var tuning: DSSideTuning
 var scene: Node
 var car: DSSideCar
 var rng := RandomNumberGenerator.new()
-var gas := HumanKey.new()
-var brake := HumanKey.new()
+var gas := DSHumanKey.new()
+var brake := DSHumanKey.new()
 
 var bands := [DSSpeedBand.Band.LOW, DSSpeedBand.Band.MID, DSSpeedBand.Band.HIGH]
 var band_i := 0
@@ -68,8 +44,8 @@ func _start_try() -> void:
 	car = scene.get_node("Car")
 	tuning = car.tuning
 	rng.seed = s.seed + attempt
-	gas = HumanKey.new()
-	brake = HumanKey.new()
+	gas = DSHumanKey.new()
+	brake = DSHumanKey.new()
 	t = 0.0
 	first_in_band = -1.0
 	best_hold = 0.0
@@ -90,18 +66,7 @@ func _band_step(delta: float) -> bool:
 	var center := (r.x + r.y) * 0.5
 	var v := car.speed_kmh()
 
-	var want_gas := gas.down
-	if v < center - s.gas_on_below_kmh:
-		want_gas = true
-	elif v > center - s.gas_off_above_kmh:
-		want_gas = false
-	var want_brake := brake.down
-	if v > center + s.brake_on_above_kmh:
-		want_brake = true
-	elif v < center + s.brake_off_below_kmh:
-		want_brake = false
-	gas.update(want_gas, t, rng, s)
-	brake.update(want_brake, t, rng, s)
+	DSHumanKey.drive(gas, brake, v, center, t, rng, s)
 	car.override_throttle = 1.0 if gas.down else 0.0
 	car.override_brake = 1.0 if brake.down else 0.0
 

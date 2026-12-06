@@ -53,6 +53,14 @@ $G = "C:\Users\oztur\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable
 - Numbers: `resources/side_view/speed_band_bot_settings.tres` (game numbers: `resources/side_view/side_tuning.tres`). Log results in `Documentation/TUNING_NOTES.md`.
 - Side-view sandbox scene: `res://scenes/side_view/side_street.tscn` (open, press F6). Base resolution 480×270, integer scaling, nearest filter (project settings).
 
+### Signal lock bot and rule test (side view; run after a Signal Lock or signal data change)
+```
+& $G --headless --path D:\DriftSignalGodot --fixed-fps 60 --script res://tests/signal_lock_bot.gd    # drives the street, locks all signals
+& $G --headless --path D:\DriftSignalGodot --script res://tests/signal_rules_test.gd                  # DSSignalRules checks
+```
+- Signal data (name, band, position, zone length, text): `resources/side_view/signals.tres` (`DSSignalSet` / `DSSignalData`). Clarity numbers and marker look: `side_tuning.tres`, group "Signal Lock".
+- Every lock goes through `DSSignalManager.signal_locked(index, data)`; connect new lock effects there.
+
 ### Drift lock bot (old top-down car; run after a change to that car)
 ```
 & $G --headless --path D:\DriftSignalGodot --fixed-fps 60 --script res://tests/drift_lock_bot.gd    # ~30 s

@@ -104,3 +104,21 @@ extends Resource
 @export var streak_y_max_px: float
 @export var streak_color: Color
 @export var streak_seed: int
+
+@export_group("Signal Lock")
+@export var clarity_lock_seconds: float     ## seconds in the right band to go 0 → 100%
+@export var clarity_decay_per_second: float ## Clarity lost per second out of the band inside the zone (1 = all of it)
+@export var signal_reveal_ahead_m: float    ## radio shows the next signal this far before its zone
+@export var lock_caption_seconds: float
+@export var clarity_bar_cells: int
+@export var signal_line_y_px: float         ## zone line on the road (screen y)
+@export var signal_locked_line_px: float    ## locked line thickness
+@export var signal_locked_post_px: float    ## height of the blue post left at the zone start
+@export var signal_dash_px: float
+@export var signal_column_width_px: float
+@export var signal_column_height_px: float
+@export var signal_pulse_hz: float
+@export var signal_pulse_depth: float       ## 0..1 share of alpha the pulse takes away
+@export var signal_color: Color             ## whitish blue, not locked
+@export var signal_zone_color: Color        ## dashed zone line, not locked
+@export var signal_locked_color: Color      ## electric blue

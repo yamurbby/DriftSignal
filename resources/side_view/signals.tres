@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="DSSignalSet" format=3]
+
+[ext_resource type="Script" path="res://scripts/side_view/ds_signal_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://scripts/side_view/ds_signal_data.gd" id="2_data"]
+
+[sub_resource type="Resource" id="Sig_0"]
+script = ExtResource("2_data")
+id = &"first_contact"
+display_name = "First Contact"
+band = 3
+position_m = 350.0
+zone_half_length_m = 90.0
+text = "...is anyone out there? This is the night shift, still listening."
+is_last_transmission = false
+
+[sub_resource type="Resource" id="Sig_1"]
+script = ExtResource("2_data")
+id = &"harbor_static"
+display_name = "Harbor Static"
+band = 2
+position_m = 700.0
+zone_half_length_m = 70.0
+text = "The harbor lights never go out. They just wait for someone to turn."
+is_last_transmission = false
+
+[sub_resource type="Resource" id="Sig_2"]
+script = ExtResource("2_data")
+id = &"concrete_echo"
+display_name = "Concrete Echo"
+band = 1
+position_m = 1000.0
+zone_half_length_m = 50.0
+text = "Every corner here remembers a car. Every turn leaves a signal."
+is_last_transmission = false
+
+[sub_resource type="Resource" id="Sig_3"]
+script = ExtResource("2_data")
+id = &"switchback"
+display_name = "Switchback"
+band = 3
+position_m = 1450.0
+zone_half_length_m = 90.0
+text = "Up on the hill the city looks quiet. It never is."
+is_last_transmission = false
+
+[sub_resource type="Resource" id="Sig_4"]
+script = ExtResource("2_data")
+id = &"last_transmission"
+display_name = "LAST TRANSMISSION"
+band = 2
+position_m = 1900.0
+zone_half_length_m = 80.0
+text = "If you can hear this, the night shift is over. You found every voice I left in this city. The signal was never in the radio. It was in the way you drove."
+is_last_transmission = true
+
+[resource]
+script = ExtResource("1_set")
+loop_length_m = 2300.0
+signals = Array[ExtResource("2_data")]([SubResource("Sig_0"), SubResource("Sig_1"), SubResource("Sig_2"), SubResource("Sig_3"), SubResource("Sig_4")])

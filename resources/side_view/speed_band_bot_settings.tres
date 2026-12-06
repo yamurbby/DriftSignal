@@ -18,3 +18,4 @@ gas_off_above_kmh = 0.5
 brake_on_above_kmh = 4.0
 brake_off_below_kmh = 1.0
 brake_test_from_kmh = 100.0
+signal_time_limit_seconds = 240.0

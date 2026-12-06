@@ -144,3 +144,18 @@ Bot unchanged: all PASS, brake 100 → 0 in 40.8 m.
 Owner: build-up now good, but the first moment is a bit sluggish. `launch_accel_share` 0.4 → 0.55, `throttle_rise_per_second` 1.5 → 2.0 (full pedal in 0.5 s).
 Paper, full gas: 0–10 km/h 1.8 → 1.2 s, 0–20 2.8 → 2.0 s, 0–50 5.1 → 4.2 s, 0–100 10.5 → 9.6 s.
 Bot: all PASS; HIGH longest holds 10 / 10 / 6.1 / 8.2 / 4.1 s. Brake unchanged.
+
+## Side view: Signal Lock 4a (2026-12-06)
+Clarity: in the band +1/`clarity_lock_seconds` (3.0) per second; out of the band inside the zone −`clarity_decay_per_second` (0.15) per second (owner: slow fall, not a reset); outside a zone it is kept.
+Signals (`signals.tres`, street loop 2300 m; bands mapped from the drift version: DEEP→HIGH, SHALLOW→LOW):
+First Contact HIGH 350 m ±90, Harbor Static MID 700 ±70, Concrete Echo LOW 1000 ±50, Switchback HIGH 1450 ±90, LAST TRANSMISSION MID 1900 ±80.
+Signal lock bot (same human timing and driver as the speed band bot):
+```
+LOCK 1/5  First Contact     HIGH at   16.9 s  lap 1  3.0 s in zone  speed 101 km/h
+LOCK 2/5  Harbor Static     MID  at   33.8 s  lap 1  3.0 s in zone  speed 71 km/h
+LOCK 3/5  Concrete Echo     LOW  at   57.1 s  lap 1  3.2 s in zone  speed 46 km/h
+LOCK 4/5  Switchback        HIGH at   74.9 s  lap 1  3.0 s in zone  speed 99 km/h
+LOCK 5/5  LAST TRANSMISSION MID  at   96.2 s  lap 1  3.0 s in zone  speed 75 km/h
+RESULT: ALL 5 LOCKED in 96.2 s
+```
+The bot is already in the band when each zone starts (the radio shows the band 200 m ahead), so it locks in the minimum 3 s. Zones last about 6–8 s at band speed, so a player who enters late or drifts out still has room. LAST TRANSMISSION has no opening rule yet (step 4b).
