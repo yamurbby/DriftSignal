@@ -85,3 +85,27 @@ PASS  DEEP    locked at  7.5 s   flicks 1  spins 0
 RESULT: 1 of 3 FAILED
 ```
 SHALLOW misses the 20 s limit by a hair. Not tuned yet; waiting for the owner's play test.
+
+## Drift bot v2 baseline — 2026-12-06 (human timing, hold and recovery tests)
+Bot now: reaction 100–220 ms random per key change, min press 70 ms, 5 tries per test, pass = 4 of 5.
+"Hold" reading of the 2–5 s goal: one drift stays in the band 2 s without a break; the bot stops at 5 s. (No "Phase 1" plan with that number was found in either repo; the owner gave it.)
+Car tuning unchanged since 2028fcb.
+```
+SHALLOW (8-22°)
+  FAIL  lock    0/5   locked at: no(51%) no(50%) no(50%) no(54%) no(50%)
+  FAIL  hold    0/5   longest in band: 0.4s 0.4s 0.5s 0.4s 0.4s
+          best try: that drift lasted 1.0 s, slip mean 21° (8-29°), 59% of it in SHALLOW
+  FAIL  recover 1/5   straight after: no-drift no-drift no-drift no-drift 1.1s   (spins 0)
+MID (22-40°)
+  PASS  lock    5/5   locked at: 10.5s 10.9s 12.3s 11.9s 12.3s
+  FAIL  hold    0/5   longest in band: 0.7s 0.6s 0.8s 0.7s 1.4s
+          best try: that drift lasted 2.0 s, slip mean 29° (9-41°), 70% of it in MID
+  FAIL  recover 2/5   straight after: 2.2s 2.6s slow slow slow   (spins 0)
+DEEP (40-65°)
+  PASS  lock    5/5   locked at: 7.9s 7.9s 7.9s 8.1s 7.9s
+  PASS  hold    4/5   longest in band: 1.9s 2.3s 3.5s 2.0s 2.5s
+          best try: that drift lasted 4.8 s, slip mean 45° (12-65°), 73% of it in DEEP
+  PASS  recover 4/5   straight after: slow 2.9s 2.5s 2.4s 2.6s   (spins 0)
+RESULT: 5 of 9 tests FAILED
+```
+Reading: with human timing the car only drifts well deep. Shallow and mid slides die quickly or swing through the band (MID locks only through wrong-band credit adding up). With perfect timing (bot v1) SHALLOW reached 99.7%, so shallow control is timing-sensitive. Recovery from a mid drift is slow (over 3 s in 3 of 5). Not tuned yet; owner to decide the next step.

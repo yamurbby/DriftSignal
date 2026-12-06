@@ -45,9 +45,10 @@ $G = "C:\Users\oztur\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable
 
 ### Drift lock bot (run after every driving/tuning change)
 ```
-& $G --headless --path D:\DriftSignalGodot --script res://tests/drift_lock_bot.gd    # ~1 min, real time
+& $G --headless --path D:\DriftSignalGodot --fixed-fps 60 --script res://tests/drift_lock_bot.gd    # ~30 s
 ```
-- Drives the test track with the real input actions like a keyboard player and checks, per band (SHALLOW / MID / DEEP), whether a signal locks under the real Clarity rule within the time limit. Prints PASS/FAIL per band; exit code 0 = all pass.
+- `--fixed-fps 60` makes it run faster than real time with the same 1/60 s physics steps (checked 2026-12-06: identical results to a real-time run).
+- Drives the test track with the real input actions like a keyboard player, with human timing (random reaction delay, minimum key press). Per band (SHALLOW / MID / DEEP), several tries each of three tests: **lock** (signal locks under the real Clarity rule within the time limit), **hold** (one drift stays in the band without a break for `hold_pass_seconds`; prints duration with slip mean/min/max and in-band share), **recover** (lift + countersteer, straight again within `recovery_limit_seconds`, no spin). PASS needs `required_successes` tries. Exit code 0 = all pass.
 - Numbers: `resources/drift_bot_settings.tres`. Report the bot's lines before and after a tuning change in `Documentation/TUNING_NOTES.md`.
 - It measures playability, not feel. Do not tune the car to please the bot alone; the owner's play test decides.
 
