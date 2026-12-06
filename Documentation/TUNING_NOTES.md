@@ -139,3 +139,8 @@ Owner: the speed number rises fine, but the screen does not feel like speeding u
 - Body pitch (`pitch_deg_per_mps2` 0.6, max 2.5°, response 6/s): nose up on gas, nose down on brake.
 - Speed lines on the road above 30 km/h (`streak_*`); more, longer and faster with speed.
 Bot unchanged: all PASS, brake 100 → 0 in 40.8 m.
+
+## Side view: easier launch (2026-12-06)
+Owner: build-up now good, but the first moment is a bit sluggish. `launch_accel_share` 0.4 → 0.55, `throttle_rise_per_second` 1.5 → 2.0 (full pedal in 0.5 s).
+Paper, full gas: 0–10 km/h 1.8 → 1.2 s, 0–20 2.8 → 2.0 s, 0–50 5.1 → 4.2 s, 0–100 10.5 → 9.6 s.
+Bot: all PASS; HIGH longest holds 10 / 10 / 6.1 / 8.2 / 4.1 s. Brake unchanged.
