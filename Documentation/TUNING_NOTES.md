@@ -126,3 +126,4 @@ HIGH 98.0-106.0 km/h: PASS (5/5 tries held 3 s)  longest hold 10.0 s each, in ba
 BRAKE 100 -> 0 km/h: 40.8 m, 3.0 s
 ```
 The bot watches the speedometer every frame; a human also looks at the road. Feel is still the owner's call.
+Look pass (2026-12-06): `pixels_per_meter` 14 → 16, measured from the pack (shop door ≈ 34 px ≈ 2.1 m, garage door ≈ 55 px). The 4.4 m car is now 70 px long and about 22 px tall. Speed physics unchanged; bot result unchanged (all PASS, brake 100 → 0 in 40.8 m).

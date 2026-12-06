@@ -9,6 +9,18 @@
 [ext_resource type="Script" path="res://scripts/side_view/ds_side_car.gd" id="7_car"]
 [ext_resource type="Script" path="res://scripts/side_view/ds_side_camera.gd" id="8_cam"]
 [ext_resource type="Script" path="res://scripts/side_view/ds_side_debug_label.gd" id="9_label"]
+[ext_resource type="Script" path="res://scripts/side_view/ds_side_car_lights.gd" id="10_lights"]
+[ext_resource type="FontFile" path="res://fonts/silkscreen/Silkscreen-Regular.ttf" id="11_font"]
+
+[sub_resource type="CanvasItemMaterial" id="Mat_add"]
+blend_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.102, 0.0667, 0.149, 0.72)
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
 
 [node name="SideStreet" type="Node2D"]
 script = ExtResource("1_street")
@@ -50,6 +62,10 @@ tuning = ExtResource("2_tune")
 script = ExtResource("7_car")
 tuning = ExtResource("2_tune")
 
+[node name="Lights" type="Node2D" parent="Car"]
+material = SubResource("Mat_add")
+script = ExtResource("10_lights")
+
 [node name="Camera" type="Camera2D" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("8_cam")
 target = NodePath("../Car")
@@ -57,12 +73,16 @@ tuning = ExtResource("2_tune")
 
 [node name="Hud" type="CanvasLayer" parent="."]
 
-[node name="Debug" type="Label" parent="Hud" node_paths=PackedStringArray("car")]
-offset_left = 4.0
-offset_top = 2.0
-theme_override_colors/font_outline_color = Color(0.102, 0.0667, 0.149, 1)
-theme_override_constants/outline_size = 3
-theme_override_constants/line_spacing = -2
-theme_override_font_sizes/font_size = 10
+[node name="Panel" type="PanelContainer" parent="Hud"]
+offset_left = 3.0
+offset_top = 3.0
+theme_override_styles/panel = SubResource("Style_panel")
+
+[node name="Debug" type="Label" parent="Hud/Panel" node_paths=PackedStringArray("car")]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7686, 0.8431, 0.7333, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = ExtResource("11_font")
+theme_override_font_sizes/font_size = 8
 script = ExtResource("9_label")
-car = NodePath("../../Car")
+car = NodePath("../../../Car")

@@ -42,20 +42,46 @@ extends Resource
 @export var curb_color: Color
 @export var lane_mark_color: Color
 
-@export_group("Car look (placeholder)")
+@export_group("Car look (code-drawn pixel placeholder)")
+## Origin = rear bumper on the ground line, x grows forward. Pixel sizes at the base resolution.
 @export var car_ground_y_px: float      ## screen y where the wheels touch the road
 @export var car_length_m: float
+@export var car_body_lift_px: float     ## gap between road and body bottom
 @export var car_body_height_px: float
-@export var car_body_lift_px: float     ## gap between road and body bottom (wheels show there)
 @export var car_cabin_height_px: float
-@export var car_cabin_start_share: float  ## from the rear, share of length where the cabin starts
-@export var car_cabin_length_share: float
+@export var car_cabin_start_share: float  ## share of length (from the rear) where the cabin base starts
+@export var car_cabin_length_share: float ## share of length the cabin base covers
+@export var car_rear_slant_px: float    ## rear window slope, horizontal run
+@export var car_windshield_slant_px: float ## windshield slope, horizontal run
+@export var car_glass_inset_px: float   ## body-colored frame around the glass
+@export var car_pillar_px: float        ## middle pillar width
+@export var car_highlight_px: float     ## light line on top of the body
+@export var car_stripe_px: float        ## dark line at the bottom of the body
 @export var car_wheel_radius_px: float
 @export var car_wheel_inset_px: float   ## wheel center distance from each car end
-@export var car_light_size_px: float
+@export var car_hub_radius_px: float
+@export var car_arch_extra_px: float    ## wheel arch radius = wheel radius + this
+@export var car_light_w_px: float
+@export var car_light_h_px: float
+@export var car_shadow_extra_px: float  ## shadow sticks out this far past each end
+@export var car_shadow_height_px: float
 @export var car_body_color: Color
-@export var car_cabin_color: Color      ## glass
-@export var car_shadow_color: Color     ## lower body stripe
-@export var car_wheel_color: Color
+@export var car_body_light_color: Color
+@export var car_body_dark_color: Color
+@export var car_glass_color: Color
+@export var car_glass_shine_color: Color
+@export var car_tire_color: Color
+@export var car_rim_color: Color
+@export var car_shadow_color: Color
 @export var car_headlight_color: Color
-@export var car_taillight_color: Color
+@export var car_taillight_color: Color  ## not braking
+@export var car_brakelight_color: Color ## braking
+
+@export_group("Car lights (added on top, additive blend)")
+@export var beam_length_px: float
+@export var beam_half_height_px: float  ## at the far end
+@export var beam_color: Color           ## alpha = strength at the lamp, fades to 0
+@export var brake_glow_radius_px: float
+@export var brake_glow_rings: int       ## stepped rings instead of a smooth gradient (pixel look)
+@export var brake_glow_color: Color     ## alpha of the inner ring
+@export var brake_glow_min_input: float ## brake input above this lights the brake lamp
