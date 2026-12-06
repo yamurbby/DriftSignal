@@ -26,6 +26,8 @@ extends Resource
 @export_group("World scale and camera")
 @export var pixels_per_meter: float
 @export var camera_lead_px: float       ## camera center sits this far ahead of the car, so the car is left of center
+@export var camera_lead_per_kmh: float  ## extra look-ahead per km/h, so the car slides left as it speeds up
+@export var camera_lead_response: float ## how fast the look-ahead follows (1/s, higher = quicker)
 @export var camera_center_y_px: float   ## camera center height (half the base resolution height keeps the layers in place)
 
 @export_group("Parallax (share of camera movement)")
@@ -89,3 +91,16 @@ extends Resource
 @export var brake_glow_rings: int       ## stepped rings instead of a smooth gradient (pixel look)
 @export var brake_glow_color: Color     ## alpha of the inner ring
 @export var brake_glow_min_input: float ## brake input above this lights the brake lamp
+
+@export_group("Speed feel")
+@export var pitch_deg_per_mps2: float   ## body tilt per m/s² of speed change (nose up on gas, down on brake)
+@export var pitch_max_deg: float
+@export var pitch_response: float       ## how fast the tilt follows (1/s)
+@export var streak_min_kmh: float       ## speed lines start above this
+@export var streak_rate_per_kmh: float  ## new lines per second for each km/h above streak_min_kmh
+@export var streak_length_per_kmh: float ## line length in px for each km/h above streak_min_kmh
+@export var streak_speed_factor: float  ## lines move this many times the road speed
+@export var streak_y_min_px: float
+@export var streak_y_max_px: float
+@export var streak_color: Color
+@export var streak_seed: int

@@ -16,6 +16,7 @@ var time_in_band := 0.0
 var brake_input := 0.0
 var throttle_pedal := 0.0  ## 0..1, ramps toward the gas key
 var wheel_angle := 0.0   ## radians, grows with distance driven
+var accel_smooth := 0.0  ## m/s², smoothed; tilts the body (squat on gas, dive on brake)
 ## Set by a test bot to drive without the keyboard; < 0 means "read the input actions".
 var override_throttle := -1.0
 var override_brake := -1.0
@@ -35,7 +36,9 @@ func _physics_process(delta: float) -> void:
 	var brake := override_brake if override_brake >= 0.0 else Input.get_action_strength("sv_brake")
 	brake_input = brake
 	throttle_pedal = DSSpeedBand.pedal_step(throttle_pedal, throttle_key, tuning, delta)
+	var old_speed := speed_mps
 	speed_mps = DSSpeedBand.step_speed(speed_mps, throttle_pedal, brake, tuning, delta)
+	accel_smooth = lerpf(accel_smooth, (speed_mps - old_speed) / delta, 1.0 - exp(-tuning.pitch_response * delta))
 	distance_m += speed_mps * delta
 	wheel_angle = fposmod(wheel_angle + speed_mps * delta * tuning.pixels_per_meter / tuning.car_wheel_radius_px, TAU)
 	queue_redraw()
@@ -59,6 +62,11 @@ func _draw() -> void:
 
 	# Shadow on the road.
 	draw_rect(Rect2(-t.car_shadow_extra_px, -t.car_shadow_height_px * 0.5, length + t.car_shadow_extra_px * 2.0, t.car_shadow_height_px), t.car_shadow_color)
+
+	# Body pitch: nose up while speeding up, nose down while braking. Pivot between the wheels.
+	var pitch := deg_to_rad(clampf(-accel_smooth * t.pitch_deg_per_mps2, -t.pitch_max_deg, t.pitch_max_deg))
+	var pivot := Vector2(length * 0.5, -t.car_wheel_radius_px)
+	draw_set_transform_matrix(Transform2D(pitch, pivot) * Transform2D(0.0, -pivot))
 
 	# Cabin: body-colored shell, glass inside it, a pillar in the middle.
 	var c0 := roundf(length * t.car_cabin_start_share)

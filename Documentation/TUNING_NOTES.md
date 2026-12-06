@@ -132,3 +132,10 @@ Look pass (2026-12-06): `pixels_per_meter` 14 → 16, measured from the pack (sh
 Owner: "speed rises too evenly, not gradually". Added a gas pedal ramp (`throttle_rise_per_second` 1.5 → full pedal in 0.67 s, `throttle_fall_per_second` 4) and a launch curve (`launch_accel_share` 0.4 of the pull at a standstill, full from `launch_full_kmh` 50). `throttle_accel` 6.5 → 7.5 so the top end stays the same.
 Paper, full gas: 0–20 km/h 1.1 → 2.8 s, 0–50 3.3 → 5.1 s, 0–74 5.7 → 7.1 s, 0–100 10.2 → 10.5 s.
 Bot: all PASS. LOW holds 9.6–10 s, MID 10 s, HIGH 4.2 s in 4 of 5 tries (10 s in 1); the pedal lag makes HIGH harder to hold. In band after 4.8 s / 7.0 s / 10.4 s. Brake unchanged (40.8 m from 100).
+
+## Side view: speed feel (2026-12-06)
+Owner: the speed number rises fine, but the screen does not feel like speeding up. Physics unchanged; added visual cues only:
+- Camera look-ahead grows with speed (`camera_lead_per_kmh` 0.6, `camera_lead_response` 1.5/s): the car sits 120 px from the left edge at rest and about 60 px at 100 km/h, so it slides left as it speeds up.
+- Body pitch (`pitch_deg_per_mps2` 0.6, max 2.5°, response 6/s): nose up on gas, nose down on brake.
+- Speed lines on the road above 30 km/h (`streak_*`); more, longer and faster with speed.
+Bot unchanged: all PASS, brake 100 → 0 in 40.8 m.

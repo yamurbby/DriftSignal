@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/side_view/ds_side_camera.gd" id="8_cam"]
 [ext_resource type="Script" path="res://scripts/side_view/ds_side_debug_label.gd" id="9_label"]
 [ext_resource type="Script" path="res://scripts/side_view/ds_side_car_lights.gd" id="10_lights"]
+[ext_resource type="Script" path="res://scripts/side_view/ds_speed_streaks.gd" id="12_streaks"]
 [ext_resource type="FontFile" path="res://fonts/silkscreen/Silkscreen-Regular.ttf" id="11_font"]
 
 [sub_resource type="CanvasItemMaterial" id="Mat_add"]
@@ -55,6 +56,12 @@ centered = false
 
 [node name="Road" type="Node2D" parent="." node_paths=PackedStringArray("camera")]
 script = ExtResource("6_road")
+camera = NodePath("../Camera")
+tuning = ExtResource("2_tune")
+
+[node name="Streaks" type="Node2D" parent="." node_paths=PackedStringArray("car", "camera")]
+script = ExtResource("12_streaks")
+car = NodePath("../Car")
 camera = NodePath("../Camera")
 tuning = ExtResource("2_tune")
 
