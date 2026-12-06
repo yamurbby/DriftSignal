@@ -6,7 +6,11 @@ extends Resource
 
 @export_group("Speed physics")
 @export var max_speed_kmh: float        ## throttle force reaches 0 here
-@export var throttle_accel: float       ## m/s² from a standstill at full throttle; falls linearly to 0 at max_speed_kmh
+@export var throttle_accel: float       ## m/s² at full throttle once past launch_full_kmh; falls linearly to 0 at max_speed_kmh
+@export var launch_accel_share: float   ## share of throttle_accel available at a standstill (pull builds up from here)
+@export var launch_full_kmh: float      ## full pull from this speed up
+@export var throttle_rise_per_second: float ## gas pedal travel per second while the key is held (1 = full in 1 s)
+@export var throttle_fall_per_second: float ## gas pedal travel back per second after release
 @export var coast_decel: float          ## m/s², always pulls speed down (rolling resistance)
 @export var drag_per_meter: float       ## extra slowdown = this × speed², m/s² per (m/s)²
 @export var brake_decel: float          ## m/s² at full brake

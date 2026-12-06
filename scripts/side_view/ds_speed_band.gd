@@ -33,11 +33,19 @@ static func band_name(band: int) -> String:
 	return NAMES[band]
 
 
-## One physics step of the forward-only speed model. Returns the new speed in m/s (never below 0).
+## One physics step of the forward-only speed model. throttle = pedal position 0..1 (see pedal_step). Returns the new speed in m/s (never below 0).
 static func step_speed(speed_mps: float, throttle: float, brake: float, t: DSSideTuning, delta: float) -> float:
 	var max_mps := t.max_speed_kmh / 3.6
-	var push := t.throttle_accel * throttle * maxf(0.0, 1.0 - speed_mps / max_mps)
+	var launch := lerpf(t.launch_accel_share, 1.0, clampf(speed_mps * 3.6 / t.launch_full_kmh, 0.0, 1.0))
+	var push := t.throttle_accel * throttle * launch * maxf(0.0, 1.0 - speed_mps / max_mps)
 	var slow := t.coast_decel + t.drag_per_meter * speed_mps * speed_mps + t.brake_decel * brake
 	if speed_mps <= 0.0:
 		slow = 0.0
 	return maxf(0.0, speed_mps + (push - slow) * delta)
+
+
+## Gas pedal follows the key with a ramp, so speed builds up instead of jumping.
+static func pedal_step(pedal: float, key: float, t: DSSideTuning, delta: float) -> float:
+	if key > pedal:
+		return minf(key, pedal + t.throttle_rise_per_second * delta)
+	return maxf(key, pedal - t.throttle_fall_per_second * delta)

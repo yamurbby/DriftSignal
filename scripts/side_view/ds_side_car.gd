@@ -14,6 +14,7 @@ var distance_m := 0.0
 var band := DSSpeedBand.Band.NONE
 var time_in_band := 0.0
 var brake_input := 0.0
+var throttle_pedal := 0.0  ## 0..1, ramps toward the gas key
 var wheel_angle := 0.0   ## radians, grows with distance driven
 ## Set by a test bot to drive without the keyboard; < 0 means "read the input actions".
 var override_throttle := -1.0
@@ -30,10 +31,11 @@ func speed_kmh() -> float:
 
 
 func _physics_process(delta: float) -> void:
-	var throttle := override_throttle if override_throttle >= 0.0 else Input.get_action_strength("sv_throttle")
+	var throttle_key := override_throttle if override_throttle >= 0.0 else Input.get_action_strength("sv_throttle")
 	var brake := override_brake if override_brake >= 0.0 else Input.get_action_strength("sv_brake")
 	brake_input = brake
-	speed_mps = DSSpeedBand.step_speed(speed_mps, throttle, brake, tuning, delta)
+	throttle_pedal = DSSpeedBand.pedal_step(throttle_pedal, throttle_key, tuning, delta)
+	speed_mps = DSSpeedBand.step_speed(speed_mps, throttle_pedal, brake, tuning, delta)
 	distance_m += speed_mps * delta
 	wheel_angle = fposmod(wheel_angle + speed_mps * delta * tuning.pixels_per_meter / tuning.car_wheel_radius_px, TAU)
 	queue_redraw()
