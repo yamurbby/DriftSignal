@@ -22,3 +22,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 *.tmp
+
+# Downloaded packs before unpacking (kept local)
+_incoming/

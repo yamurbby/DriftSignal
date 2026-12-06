@@ -109,3 +109,20 @@ DEEP (40-65°)
 RESULT: 5 of 9 tests FAILED
 ```
 Reading: with human timing the car only drifts well deep. Shallow and mid slides die quickly or swing through the band (MID locks only through wrong-band credit adding up). With perfect timing (bot v1) SHALLOW reached 99.7%, so shallow control is timing-sensitive. Recovery from a mid drift is slow (over 3 s in 3 of 5). Not tuned yet; owner to decide the next step.
+
+## Side-view speed bands — Step 3 baseline (2026-12-06)
+Game numbers: `resources/side_view/side_tuning.tres`. Bot numbers: `resources/side_view/speed_band_bot_settings.tres`.
+Speed model per physics step: `+throttle_accel × (1 − v / max_speed)` on gas, `− coast_decel − drag_per_meter × v²` always, `− brake_decel` on brake (`DSSpeedBand.step_speed`).
+Chosen: throttle 6.5 m/s², coast 1.2 m/s², drag 0.0005, brake 8 m/s², max_speed 170 (real top ≈ 123 km/h, 0–100 ≈ 10 s).
+Bands 8 km/h wide: LOW 42–50, MID 70–78, HIGH 98–106.
+Why "needs attention" (paper numbers at the band centers, km/h per second, gas / no keys):
+LOW +12.5 / −4.6, MID +8.1 / −5.1, HIGH +3.6 / −5.8. With no keys the speed falls through a whole band in about 1.5 s; full gas crosses LOW/MID in about 1 s. So you must tap gas about every 1.5 s.
+First try (bands 12 km/h, coast 0.5) was too easy: −2.2 km/h/s coasting, the bot needed a key press only every 2–3 s.
+Bot (reaction 120–260 ms, min press 80 ms, gas taps around the band center, brake when 4 km/h over), 5 tries per band, hold cap 10 s:
+```
+LOW  42.0-50.0 km/h: PASS (5/5 tries held 3 s)   longest hold 10.0 s each, in band after 2.8 s, 0.6 key presses/s while holding
+MID  70.0-78.0 km/h: PASS (5/5 tries held 3 s)   longest hold 10.0 s each, in band after 5.4 s, 0.7 key presses/s
+HIGH 98.0-106.0 km/h: PASS (5/5 tries held 3 s)  longest hold 10.0 s each, in band after 9.9 s, 0.6 key presses/s
+BRAKE 100 -> 0 km/h: 40.8 m, 3.0 s
+```
+The bot watches the speedometer every frame; a human also looks at the road. Feel is still the owner's call.

@@ -4,7 +4,9 @@ Instructions for AI coding assistants working in this repo. Read this file first
 
 ## What this project is
 DRIFT//SIGNAL is a small night-time arcade drift game. Tagline: "Every turn leaves a signal."
-This repo is the **Godot 4 port** of the original Unreal Engine 5 project. The goal is a light **portfolio game that also runs in the browser** (Web export) as well as on Windows.
+This repo is the **Godot 4 port** of the original Unreal Engine 5 project.
+
+**Current direction (owner decision 2026-12-06): side-view 2D.** The game is rebuilt as a side-scrolling pixel street (ansimuz Cyberpunk Street, CC0). Drift is removed; Signal Lock frequency = **speed band** (LOW / MID / HIGH), Clarity = unbroken time in the band. The plan with the new steps is `Documentation/GODOT_PORT_PLAN.md` (its top section is the one in force). The top-down drift work below (DSCar, drift bot) stays in the repo but is not the base of the game; do not delete it. Side-view work: `scenes/side_view/`, `scripts/side_view/`, `resources/side_view/`. The goal is a light **portfolio game that also runs in the browser** (Web export) as well as on Windows.
 
 Core mechanic — **Signal Lock**: hidden radio transmissions sit around the city. Near one, the radio plays static and the HUD shows a target drift band (SHALLOW / MID / DEEP). Holding a clean drift inside that band raises **Clarity**; at 100% the signal locks → a voice fragment plays, the spot stays marked, and a music layer is added. There is no points score. When the four regular signals are locked, the LAST TRANSMISSION opens; locking it starts the ending.
 
@@ -43,7 +45,15 @@ $G = "C:\Users\oztur\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable
 - Look for `SCRIPT ERROR`, `Parse Error`, `ERROR:` lines in the output. Report them honestly.
 - A clean headless run means "parses and loads", not "plays correctly". Gameplay and feel still need the owner's test in the editor.
 
-### Drift lock bot (run after every driving/tuning change)
+### Speed band bot (side view; run after every side-view speed/tuning change)
+```
+& $G --headless --path D:\DriftSignalGodot --fixed-fps 60 --script res://tests/speed_band_bot.gd    # ~1 s
+```
+- Per band, from a standstill: reach the band and hold it, with human key timing; PASS when `required_successes` tries hold `hold_pass_seconds` without a break. Also prints the full-brake distance from 100 km/h. Exit code 0 = all pass.
+- Numbers: `resources/side_view/speed_band_bot_settings.tres` (game numbers: `resources/side_view/side_tuning.tres`). Log results in `Documentation/TUNING_NOTES.md`.
+- Side-view sandbox scene: `res://scenes/side_view/side_street.tscn` (open, press F6). Base resolution 480×270, integer scaling, nearest filter (project settings).
+
+### Drift lock bot (old top-down car; run after a change to that car)
 ```
 & $G --headless --path D:\DriftSignalGodot --fixed-fps 60 --script res://tests/drift_lock_bot.gd    # ~30 s
 ```
@@ -60,6 +70,7 @@ $G = "C:\Users\oztur\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable
 - `ui/` — HUD and menu scenes/themes.
 - `fonts/` — font files (license-clean only; list them in the credits).
 - `tests/` — headless test scripts (e.g. the drift lock bot). Not part of the game; exclude from exports when export presets are made.
+- `assets/third_party/` — external art, one folder per pack; every pack listed in `ASSET_REGISTRY.md`. `_incoming/` (downloads before unpacking) is git-ignored.
 - `Documentation/` — PORT_NOTES, TUNING_NOTES, ART_DIRECTION, AUDIO_PLAN (copied from the Unreal project; some text there still names Unreal assets).
 
 ## Architecture guidelines

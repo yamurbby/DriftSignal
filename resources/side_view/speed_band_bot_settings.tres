@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DSSpeedBandBotSettings" format=3]
+
+[ext_resource type="Script" path="res://tests/ds_speed_band_bot_settings.gd" id="1_bot"]
+
+[resource]
+script = ExtResource("1_bot")
+seed = 1
+attempts_per_band = 5
+required_successes = 4
+time_limit_seconds = 30.0
+hold_pass_seconds = 3.0
+hold_cap_seconds = 10.0
+reaction_min_ms = 120.0
+reaction_max_ms = 260.0
+min_press_ms = 80.0
+gas_on_below_kmh = 2.0
+gas_off_above_kmh = 0.5
+brake_on_above_kmh = 4.0
+brake_off_below_kmh = 1.0
+brake_test_from_kmh = 100.0

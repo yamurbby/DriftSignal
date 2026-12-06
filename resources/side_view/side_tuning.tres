@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="DSSideTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/side_view/ds_side_tuning.gd" id="1_tune"]
+
+[resource]
+script = ExtResource("1_tune")
+max_speed_kmh = 170.0
+throttle_accel = 6.5
+coast_decel = 1.2
+drag_per_meter = 0.0005
+brake_decel = 8.0
+low_min_kmh = 42.0
+low_max_kmh = 50.0
+mid_min_kmh = 70.0
+mid_max_kmh = 78.0
+high_min_kmh = 98.0
+high_max_kmh = 106.0
+pixels_per_meter = 14.0
+camera_lead_px = 120.0
+camera_center_y_px = 135.0
+back_scroll = 0.1
+middle_scroll = 0.25
+front_scroll = 0.6
+road_top_px = 232.0
+road_bottom_px = 270.0
+curb_height_px = 3.0
+lane_mark_y_px = 250.0
+lane_mark_height_px = 2.0
+dash_length_px = 16.0
+dash_gap_px = 16.0
+road_color = Color(0.149, 0.2353, 0.2745, 1)
+road_dark_color = Color(0.1098, 0.1647, 0.2275, 1)
+curb_color = Color(0.2706, 0.3686, 0.3765, 1)
+lane_mark_color = Color(0.7686, 0.8431, 0.7333, 1)
+car_ground_y_px = 262.0
+car_length_m = 4.4
+car_body_height_px = 10.0
+car_body_lift_px = 4.0
+car_cabin_height_px = 7.0
+car_cabin_start_share = 0.3
+car_cabin_length_share = 0.4
+car_wheel_radius_px = 5.0
+car_wheel_inset_px = 11.0
+car_light_size_px = 3.0
+car_body_color = Color(0.8157, 0, 0, 1)
+car_cabin_color = Color(0.4431, 0.07451, 0.1529, 1)
+car_shadow_color = Color(0.2314, 0.07059, 0.09412, 1)
+car_wheel_color = Color(0.102, 0.06667, 0.149, 1)
+car_headlight_color = Color(0.7686, 0.8431, 0.7333, 1)
+car_taillight_color = Color(1, 0.302, 0.3765, 1)
