@@ -34,7 +34,14 @@ Every frame:
 Debug readout format (useful to keep): `slip +23.4 deg  64 km/h  DRIFT  MID`.
 Telemetry CSV columns (optional later): `time,speed_kmh,slip_deg,state,band,steer_input,throttle_input,handbrake,assist_accel,drift_id,target_deg,signal_id,clarity,pos_x,pos_y`.
 
+### Godot port status (step 2, 2026-12-05)
+- Ported as `scripts/ds_drift_detector.gd` (`DSDriftDetector`, child of the car). All numbers above live in `resources/vehicle_tuning.tres`.
+- One deliberate change: driving in reverse never reports SPIN (the C++ did above 10 km/h, which would cost a Clarity spin penalty).
+- Godot slip sign checked headless: steering right gives negative slip (velocity to the left of the nose), as in Unreal.
+
 ## 2. Drift assist (`UDSDriftAssistComponent`, tick before physics) — "v7" controller
+
+> **Not ported** (owner decision 2026-12-05). In Godot the slip angle comes only from the tire model in `ds_car.gd`. This section stays as history and as a reference if a light helper is wanted later.
 
 Applied as **yaw acceleration** (rad/s², torque with acceleration change) plus a speed-retention force. In Godot this maps to `angular_velocity` changes / `apply_torque` on a RigidBody3D, or direct yaw-rate changes on an arcade body.
 

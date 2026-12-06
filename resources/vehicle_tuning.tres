@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="DSVehicleTuning" format=3]
+
+[ext_resource type="Script" path="res://scripts/ds_vehicle_tuning.gd" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+mass = 1200.0
+gravity = 9.81
+yaw_inertia = 1600.0
+cg_to_front_axle = 1.25
+cg_to_rear_axle = 1.35
+front_friction = 0.95
+rear_friction = 1.05
+front_peak_slip_deg = 7.0
+rear_peak_slip_deg = 7.0
+front_slide_ratio = 0.8
+rear_slide_ratio = 0.8
+slide_falloff_deg = 12.0
+slip_speed_floor = 3.0
+max_traction_share = 0.95
+drive_grip_use = 0.3
+sliding_drive_grip_use = 0.7
+engine_force = 6500.0
+max_speed_kmh = 180.0
+reverse_force = 3000.0
+max_reverse_kmh = 25.0
+brake_force = 9000.0
+brake_front_share = 0.6
+handbrake_force = 4000.0
+handbrake_rear_grip = 0.5
+stop_speed = 0.5
+drag = 0.4
+rolling_resistance = 30.0
+max_steer_deg = 40.0
+high_speed_steer_deg = 32.0
+steer_reduction_speed_kmh = 140.0
+steer_ramp_up = 4.0
+steer_ramp_down = 8.0
+substeps = 4
+wall_yaw_keep = 0.5
+drift_low_speed_grip_kmh = 5.0
+spin_report_min_speed_kmh = 10.0
+drift_spin_angle_deg = 90.0
+drift_enter_speed_kmh = 30.0
+drift_exit_speed_kmh = 22.0
+drift_enter_angle_deg = 12.0
+drift_exit_angle_deg = 8.0
+band_hysteresis_deg = 2.0
+shallow_min_deg = 8.0
+shallow_max_deg = 22.0
+mid_min_deg = 22.0
+mid_max_deg = 40.0
+deep_min_deg = 40.0
+deep_max_deg = 65.0

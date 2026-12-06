@@ -16,7 +16,7 @@ Core mechanic — **Signal Lock**: hidden radio transmissions sit around the cit
 
 ## Scope (do not expand without the owner's OK)
 In:
-- One RWD car with arcade drift (drift assist on by default).
+- One RWD car with arcade drift from the tire physics (no drift assist, see Architecture).
 - One compact district (port/industrial loop + hillside road).
 - Signal Lock with **5 signals** (4 regular + LAST TRANSMISSION), Clarity, adaptive music stems, radio static, voice fragments.
 - HUD (radio panel, dial, minimap), menus (title, pause, frequencies, credits, ending).
@@ -43,6 +43,14 @@ $G = "C:\Users\oztur\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable
 - Look for `SCRIPT ERROR`, `Parse Error`, `ERROR:` lines in the output. Report them honestly.
 - A clean headless run means "parses and loads", not "plays correctly". Gameplay and feel still need the owner's test in the editor.
 
+### Drift lock bot (run after every driving/tuning change)
+```
+& $G --headless --path D:\DriftSignalGodot --script res://tests/drift_lock_bot.gd    # ~1 min, real time
+```
+- Drives the test track with the real input actions like a keyboard player and checks, per band (SHALLOW / MID / DEEP), whether a signal locks under the real Clarity rule within the time limit. Prints PASS/FAIL per band; exit code 0 = all pass.
+- Numbers: `resources/drift_bot_settings.tres`. Report the bot's lines before and after a tuning change in `Documentation/TUNING_NOTES.md`.
+- It measures playability, not feel. Do not tune the car to please the bot alone; the owner's play test decides.
+
 ## Folder layout
 - `scenes/` — `.tscn` scenes (car, test track, district, menus).
 - `scripts/` — GDScript (`snake_case.gd`, `class_name` in PascalCase with `DS` prefix, e.g. `DSDriftDetector`).
@@ -50,12 +58,14 @@ $G = "C:\Users\oztur\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable
 - `audio/` — music stems, voice lines (prefer `.ogg` for Web size).
 - `ui/` — HUD and menu scenes/themes.
 - `fonts/` — font files (license-clean only; list them in the credits).
+- `tests/` — headless test scripts (e.g. the drift lock bot). Not part of the game; exclude from exports when export presets are made.
 - `Documentation/` — PORT_NOTES, TUNING_NOTES, ART_DIRECTION, AUDIO_PLAN (copied from the Unreal project; some text there still names Unreal assets).
 
 ## Architecture guidelines
 - Small focused nodes/scripts over one big car script: e.g. car controller, drift detector, drift assist, signal zone, signal manager (autoload), music director, HUD.
 - Pure logic (Clarity step, signal rules) in small static functions so it can be tested headless without a scene.
-- Physics: start with an arcade model (`CharacterBody3D` or `RigidBody3D` with custom forces) rather than `VehicleBody3D` unless a test shows otherwise — decide in the drift step and write down why.
+- Physics (decided in step 2, 2026-12-05): `DSCar` is a `CharacterBody3D` with its own planar two-axle tire model (`scripts/ds_car.gd`), not `VehicleBody3D`. Reason: predictable, cheap on Web, and every grip number sits in `resources/vehicle_tuning.tres`.
+- **No drift assist / angle controller** (owner decision 2026-12-05): slip angle must come out of the tire physics. The Unreal "v7" controller that pulled the car to 15°/30°/50° is not ported. A light helper may be added later only if the owner asks.
 - Web limits: keep draw calls, lights and shadows low; no heavy post-processing; Compatibility renderer features only. Audio on Web starts only after a user input.
 
 ## Color rule (from the original project)

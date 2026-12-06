@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://resources/ground_grid.gdshader" id="1_y5a1h"]
+[ext_resource type="PackedScene" path="res://scenes/car.tscn" id="2_k43wr"]
+[ext_resource type="Script" path="res://scripts/ds_chase_camera.gd" id="5_70tbd"]
+[ext_resource type="Resource" path="res://resources/chase_camera_tuning.tres" id="6_1rywj"]
+[ext_resource type="Script" path="res://scripts/ds_debug_hud.gd" id="7_6kgm5"]
+
+[sub_resource type="Environment" id="Environment_aniw7"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.38, 0.5, 1)
+ambient_light_energy = 0.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_of88p"]
+size = Vector3(300, 1, 300)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bm22b"]
+render_priority = 0
+shader = ExtResource("1_y5a1h")
+shader_parameter/base_color = Color(0.08, 0.08, 0.11, 1)
+shader_parameter/line_color = Color(0.2, 0.25, 0.4, 1)
+shader_parameter/major_line_color = Color(0.35, 0.55, 0.95, 1)
+shader_parameter/cell_size = 5.0
+shader_parameter/major_every = 5
+shader_parameter/line_width = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j0e4w"]
+size = Vector2(300, 300)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7edd8"]
+size = Vector3(304, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05fd3"]
+albedo_color = Color(0.15, 0.1, 0.25, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.3, 0.15, 0.6, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_04isd"]
+size = Vector3(304, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fk5yd"]
+size = Vector3(304, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xcqqx"]
+size = Vector3(304, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p0swx"]
+size = Vector3(2, 2, 300)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eehpl"]
+size = Vector3(2, 2, 300)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gmror"]
+size = Vector3(2, 2, 300)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f21w0"]
+size = Vector3(2, 2, 300)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_l3g3c"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptjhn"]
+albedo_color = Color(0.8, 0.9, 1, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.75, 0.88, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qldeq"]
+top_radius = 0.6
+bottom_radius = 0.6
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f7dlx"]
+radius = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_63jlc"]
+top_radius = 0.6
+bottom_radius = 0.6
+
+[node name="TestTrack" type="Node3D" unique_id=138224380]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2034518855]
+environment = SubResource("Environment_aniw7")
+
+[node name="Moon" type="DirectionalLight3D" parent="." unique_id=292486870]
+transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
+light_energy = 0.8
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1636632790]
+
+[node name="Collision" type="CollisionShape3D" parent="Ground" unique_id=1538815395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_of88p")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=563591285]
+material_override = SubResource("ShaderMaterial_bm22b")
+mesh = SubResource("PlaneMesh_j0e4w")
+
+[node name="WallNorth" type="StaticBody3D" parent="." unique_id=2135515025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -151)
+
+[node name="Collision" type="CollisionShape3D" parent="WallNorth" unique_id=293051019]
+shape = SubResource("BoxShape3D_7edd8")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallNorth" unique_id=1753577265]
+material_override = SubResource("StandardMaterial3D_05fd3")
+mesh = SubResource("BoxMesh_04isd")
+
+[node name="WallSouth" type="StaticBody3D" parent="." unique_id=1950318912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 151)
+
+[node name="Collision" type="CollisionShape3D" parent="WallSouth" unique_id=1295775479]
+shape = SubResource("BoxShape3D_fk5yd")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallSouth" unique_id=909498422]
+material_override = SubResource("StandardMaterial3D_05fd3")
+mesh = SubResource("BoxMesh_xcqqx")
+
+[node name="WallWest" type="StaticBody3D" parent="." unique_id=1870471859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -151, 1, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="WallWest" unique_id=1145930491]
+shape = SubResource("BoxShape3D_p0swx")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallWest" unique_id=513972726]
+material_override = SubResource("StandardMaterial3D_05fd3")
+mesh = SubResource("BoxMesh_eehpl")
+
+[node name="WallEast" type="StaticBody3D" parent="." unique_id=1940796864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 1, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="WallEast" unique_id=2002184285]
+shape = SubResource("BoxShape3D_gmror")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallEast" unique_id=1175329808]
+material_override = SubResource("StandardMaterial3D_05fd3")
+mesh = SubResource("BoxMesh_f21w0")
+
+[node name="PylonLeft" type="StaticBody3D" parent="." unique_id=531784240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1, -70)
+
+[node name="Collision" type="CollisionShape3D" parent="PylonLeft" unique_id=2113225477]
+shape = SubResource("CylinderShape3D_l3g3c")
+
+[node name="Mesh" type="MeshInstance3D" parent="PylonLeft" unique_id=1914911379]
+material_override = SubResource("StandardMaterial3D_ptjhn")
+mesh = SubResource("CylinderMesh_qldeq")
+
+[node name="PylonRight" type="StaticBody3D" parent="." unique_id=1315135241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, -70)
+
+[node name="Collision" type="CollisionShape3D" parent="PylonRight" unique_id=501195192]
+shape = SubResource("CylinderShape3D_f7dlx")
+
+[node name="Mesh" type="MeshInstance3D" parent="PylonRight" unique_id=1081492921]
+material_override = SubResource("StandardMaterial3D_ptjhn")
+mesh = SubResource("CylinderMesh_63jlc")
+
+[node name="Car" type="CharacterBody3D" parent="." unique_id=192947338 instance=ExtResource("2_k43wr")]
+
+[node name="ChaseCamera" type="Camera3D" parent="." unique_id=1550188073 node_paths=PackedStringArray("target")]
+process_physics_priority = 2
+current = true
+script = ExtResource("5_70tbd")
+target = NodePath("../Car")
+tuning = ExtResource("6_1rywj")
+
+[node name="DebugLayer" type="CanvasLayer" parent="." unique_id=1748911929]
+
+[node name="DebugHud" type="Label" parent="DebugLayer" unique_id=922469341 node_paths=PackedStringArray("car", "detector")]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 16.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.75, 0.88, 1, 1)
+script = ExtResource("7_6kgm5")
+car = NodePath("../../Car")
+detector = NodePath("../../Car/DriftDetector")

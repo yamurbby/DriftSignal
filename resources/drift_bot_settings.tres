@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DSDriftBotSettings" format=3]
+
+[ext_resource type="Script" path="res://tests/ds_drift_bot_settings.gd" id="1_bot"]
+
+[resource]
+script = ExtResource("1_bot")
+lock_seconds = 2.0
+wrong_band_rate = 0.4
+decay_per_second = 0.1
+spin_penalty = 0.25
+time_limit_seconds = 20.0
+reflick_min_speed_kmh = 65.0
+flick_steer_frames = 15
+flick_handbrake_frames = 24
+angle_deadband_deg = 3.0
+throttle_over_center_deg = 2.0
+keep_gas_below_kmh = 35.0

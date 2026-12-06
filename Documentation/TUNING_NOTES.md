@@ -34,3 +34,54 @@ Changes: Handbrake Strength 1 → 0.3, Assist Strength 0.35 → 0.6, Max Yaw Acc
 - Median drift 2.4 s (was 0.6 s). Longest 4.2 s.
 - 10 drifts, 1 spin.
 - Angle hold and sustained rear grip keep a keyboard slide up. Median is just under the 2.5 s target.
+
+---
+
+# Godot port
+
+## Step 2 — 2026-12-05, first car (no drift assist)
+Model: `DSCar` (`CharacterBody3D`) with a planar two-axle tire model. Each axle: lateral force linear up to the peak slip angle, then falling to a slide ratio; friction circle shares rear grip with drive/brake force (throttle cuts rear lateral grip); handbrake multiplies rear lateral grip. No angle controller. Values: `resources/vehicle_tuning.tres`.
+
+Headless scripted tests (bot input, not a human; real feel not tested):
+- 0–100 km/h 6.9 s. 90–0 km/h braking 3.2 s.
+- First values (front μ 1.1 > rear 1.0) spun out of a half-throttle 60 km/h corner. Changed to front 0.95 / rear 1.05, slide ratios 0.8 / 0.8: the same corner and a lift-off 100 km/h full-lock corner now stay at 2–5° slip (understeer).
+- Handbrake + steer at 80 km/h starts a slide; full throttle + full steer spins (expected).
+- Countersteer catch sweep (handbrake flick at 80 km/h, then full countersteer): steering lock 32°/18° could not catch. Picked lock 40° (32° at 140 km/h) and steer ramp 4 / 8 per second: no spin at half or zero throttle, a 3 s slide held at half throttle. Results swing a lot between nearby settings, so the owner's play test decides.
+- Known feel item: at full lock the front tires go past their peak, so fast corners understeer (yaw rate peaks, then drops back).
+
+## Step 2b — 2026-12-05, owner: "slides too much, feels like always drifting"
+Cause: on a keyboard W is either 0 or 1. At full throttle the engine force used almost all rear grip (friction circle), leaving about 31% lateral grip below 100 km/h, so any steer with W held slid the rear. The step 2 bot tests mostly used half or no throttle and missed it.
+Keyboard test (W held, full steer 3 s): spun at 30, 60 and 90 km/h.
+Fix: new `drive_grip_use` (share of engine force that counts against rear lateral grip; brakes and handbrake still count fully).
+
+| drive_grip_use | 30 km/h | 60 km/h | 90 km/h | handbrake flick at 80 + countersteer |
+|---|---|---|---|---|
+| 1.0 (before) | spin | spin | spin | spin |
+| 0.5 | 2° grip | 4° grip | short 0.1 s slide | 1.4 s drift, then spin |
+| **0.3 (picked)** | 2° grip | 4° grip | short 0.1 s slide | 1.8 s drift, max 65°, no spin |
+| 0.0 | 2° | 3° | short 0.1 s slide | 2.1 s drift, no spin |
+
+With 0.3 a held W no longer slides the car; the handbrake starts drifts. Owner to judge in play.
+
+## Step 2c — 2026-12-05, final check with a keyboard bot
+Finding: with `drive_grip_use` 0.3 alone, nothing kept a slide going after the handbrake, and a short flick at 60 km/h did not start one. A bot that holds W/A/D like a player could not lock MID or DEEP.
+Fix: new `sliding_drive_grip_use`. While the rear grips, throttle uses `drive_grip_use` (0.3); once the rear is past its peak slip it blends up to `sliding_drive_grip_use`, so throttle keeps an existing slide going (like wheelspin in a real RWD car). Still no angle controller.
+
+Lock bot (real Clarity rule: 2 s, wrong band 0.4, decay 0.1/s, spin −0.25; re-flicks the handbrake when the slide ends; 20 s per band):
+
+| sliding_drive_grip_use | SHALLOW | MID | DEEP |
+|---|---|---|---|
+| 0.3 | locked 9.1 s | 33%, no lock | 33%, no lock |
+| **0.7 (picked)** | ~99.5% in 20 s | locked 9.2 s | locked 7.4 s |
+| 1.0 | (band-hold bot spun in MID and DEEP) | | |
+
+W held + full steer at 30/60 km/h still grips (2–4° slip) with 0.7. Owner to judge in play.
+
+## Drift lock bot baseline — 2026-12-05 (repo version, `tests/drift_lock_bot.gd`)
+```
+FAIL  SHALLOW not locked, best clarity 99.7%   flicks 3  spins 0
+PASS  MID     locked at  9.2 s   flicks 2  spins 0
+PASS  DEEP    locked at  7.5 s   flicks 1  spins 0
+RESULT: 1 of 3 FAILED
+```
+SHALLOW misses the 20 s limit by a hair. Not tuned yet; waiting for the owner's play test.
